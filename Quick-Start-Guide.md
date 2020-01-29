@@ -15,7 +15,7 @@ Next, run `ngrok http 5000` with the command line. This creates a public address
 
 Once the server is displaying "online" you can now start sending trades via tradingview's webhooks.  To do this, first copy the script in the pinescript_test.txt file.  This is a simple script that will send an alert every minute.
 
-Paste the pinescript in the pinescript editor and add it to your chart.  Next, create a new alert.  Set the alert to trigger once per minute.  Check "webhooks" at the bottom of the new alert window and paste in your ngrok URL.  **Be sure to add /webhooks at the end of it! i.e. random.ngrok.io/webhooks**
+Paste the pinescript in the pinescript editor and add it to your chart.  Next, create a new alert.  Set the alert to trigger once per minute.  Check "webhooks" at the bottom of the new alert window and paste in your ngrok URL.  **Be sure to add /webhooks at the end of it! i.e. random.ngrok.io/webhook**
 
 In your ngrok console, you should start seeing POST requests made to the server from tradingview, this means its working!
 
