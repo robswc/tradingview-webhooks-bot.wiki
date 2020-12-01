@@ -10,8 +10,8 @@ The main things to keep in mind:
 ```
 id: "bot123"
 key: "abcd"
-symbol: {{ticker}}
-side: {{strategy.order.action}}
+symbol: "{{ticker}}"
+side: "{{strategy.order.action}}"
 qty: {{strategy.order.contracts}}
 ord_type: {{plot_3}}
 price: -1
@@ -35,7 +35,9 @@ short = minute % 2 != 0 and timecheck
 // Series vars, set for use in alert.
 qty = round(25000 / close)
 limit_price = long ? close + (close * 0.001) : (short ? close - (close * 0.001) : -1)
+limit_price := round(limit_price)
 stop_price = long ? close - (close * 0.001) : (short ? close + (close * 0.001) : -1)
+stop_price := round(stop_price)
 
 plot(qty)
 plot(limit_price)
