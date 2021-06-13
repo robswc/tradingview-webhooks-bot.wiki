@@ -5,7 +5,11 @@ Commands and Usage are as follows:
 ### Create
 `create [action | event] [Name] [file_name]`
 
-Creates an action or event (depending on arguments) to be used by the app.  After creation, it is up to the user to modify the created file.
+Creates an action or event (depending on arguments) to be used by the app.
+After the action or event has been created, it can be found in the action/events directory.
+The created file is intended to be modified to achieve the goals of the user.
+
+It is recommended to keep the `Name` and `file_name` similar. i.e. SimpleAction and simple_action is good practice.  ACTION_23 and Action23 are not.  This format will keep things cleaner and avoid potential errors :)
 
 ***
 
