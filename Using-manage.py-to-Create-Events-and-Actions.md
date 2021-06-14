@@ -11,7 +11,7 @@ Commands and Usage are as follows:
 
 Creates an action or event (depending on arguments) to be used by the app.
 After the action or event has been created, it can be found in the action/events directory.
-The created file is intended to be modified to achieve the goals of the user.
+The created file is intended to be modified by the user.  More info on how to use event files.
 
 It is recommended to keep the `Name` and `file_name` similar. i.e. SimpleAction and simple_action is good practice.  ACTION_23 and Action23 are not.  This format will keep things cleaner and avoid potential errors :)
 
