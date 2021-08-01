@@ -16,7 +16,7 @@ Now that are our event and action have been created, we can edit the files found
 
 - navigate to the `run()` method.
 
-- insert the following code under `# run logic here`, so that it looks like the below code block.
+- insert the following code under `# run logic here`, so that it looks like the code block below.
 
 ```python
 # run logic here
