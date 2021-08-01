@@ -1,3 +1,5 @@
+# ONLY FOR TVWB 1.0
+
 Alert instructions refer to the instructions (in plaintext) entered into the message input of the Alert Creator within tradingview.  These instructions are then parsed and used by the tradingview-webhooks-bot.  It is important to keep in mind the formatting of the alert instructions, as improperly formatted instructions will not parse.
 
 The main things to keep in mind:
