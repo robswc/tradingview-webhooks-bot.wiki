@@ -63,4 +63,4 @@ alertcondition(true)
 
 - click `create`
 
-Your webhook alert should fire automatically as soon as you hit create.  Head back to your TVWB console to see if everything is working properly.
+Your webhook alert should fire automatically as soon as you hit create.  Head back to your TVWB console to see if everything is working properly.  You should see some log messages, along with `exchange:symbol is at xxx.xx`.  If so, congrats, that means its working!
