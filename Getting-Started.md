@@ -1,5 +1,3 @@
-# The Core Concepts
-
 The bread and butter of TVWB is the event-action system.  This guide will explain how events and actions work and how they can be utilized.
 
 ## Events
@@ -13,6 +11,10 @@ Actions are actions.  Better put, actions are `.py` files containing things you 
 ## Notes
 
 Always use manage.py to create new Events/Actions unless you know what you're doing!
+
+## Sending Webhooks
+
+Webhooks should be be sent to `yourUrl:5000/webhook` (if using ngrok, you can skip the :5000, `ngrokurl/webhook`).  The `message` input on tradingview's alert creation window should be filled with json data, most importantly the `key` should be filled out.  This lets TVWB know what event should be triggered.  Learn more by visiting the [webhook data](https://github.com/robswc/tradingview-webhooks-bot/wiki/Webhook-Data) page.
 
 ## Tutorials
 
