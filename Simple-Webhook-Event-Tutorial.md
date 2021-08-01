@@ -64,3 +64,19 @@ alertcondition(true)
 - click `create`
 
 Your webhook alert should fire automatically as soon as you hit create.  Head back to your TVWB console to see if everything is working properly.  You should see some log messages, along with `exchange:symbol is at xxx.xx`.  If so, congrats, that means its working!
+
+### Next steps
+
+- [Using the Interface Tutorial](https://github.com/robswc/tradingview-webhooks-bot/wiki/Simple-Interface-Tutorial)
+
+From here, you can go back and write within the `run` method, anything you want!
+
+I plan to create an "advanced" tutorial to go over how to execute trades with the bot, however, its a bit out of the scope for TVWB.  Any tutorial that show you how to execute a trade within python, can be done with TVWB, as long as its contained within the `run` method!  Here are some I found just while googling around.
+
+- [Using CCXT](https://github.com/ccxt/ccxt/blob/master/examples/py/bitmex-create-order.py) (you'll have to import/install ccxt to python)
+
+- [TDA-api](https://tda-api.readthedocs.io/en/stable/order-builder.html)
+
+
+
+
