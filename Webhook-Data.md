@@ -10,7 +10,7 @@ However, the data is then converted to json, and then to a python dictionary by 
 
 The double '{{ }}' represent a tradingview variable.  I.e. `{{exchange}}` will turn into "NASDAQ" if the alert is running on AAPL.
 
-As long as the bot receives proper JSON data, everything will go fine!
+As long as the bot receives proper JSON data, everything will go fine!  **I recommend writing out the data in another editor and then pasting it into the tradingview alert message box, much easier that way!**
 
 ## Key
 
