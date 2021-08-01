@@ -1,4 +1,4 @@
-[Get Started](https://github.com/robswc/tradingview-webhooks-bot/wiki/Guide)
+[Guide](https://github.com/robswc/tradingview-webhooks-bot/wiki/Guide)
 
 ***
 
