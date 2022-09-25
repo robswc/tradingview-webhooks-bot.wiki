@@ -2,7 +2,7 @@
 # Tradingview-webhooks-bot
 
 tradingview-webhooks-bot is a trading bot, written in python,
-that allows users to place trades with tradingview's webhook alerts.
+that allows users to place trades with [tradingview's webhook alerts](https://www.tradingview.com/support/solutions/43000529348-about-webhooks/).
 
 ---
 
