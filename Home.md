@@ -3,19 +3,6 @@
 
 tradingview-webhooks-bot is a trading bot, written in python,
 that allows users to place trades with tradingview's webhook alerts.
-TVWB comes with two main files, listed below.
-
-### Server
-
-`app/server.py`
-
-The server is a simple framework for placing and managing trades with tradingview's webhook alerts.
-
-### Interface
-
-`app/components/interface.py` (launched with `gui.py`)
-
-The webhooks-bot interface is an *optional* extension of the tradingview-webhooks-bot.  It allows for greater control and visualization of webhook alerts.
 
 ---
 
