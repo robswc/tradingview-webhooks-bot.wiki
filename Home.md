@@ -1,8 +1,8 @@
 
 # Tradingview-webhooks-bot
 
-tradingview-webhooks-bot is a trading bot, written in python,
-that allows users to place trades with [tradingview's webhook alerts](https://www.tradingview.com/support/solutions/43000529348-about-webhooks/).
+tradingview-webhooks-bot (TVWB) is a trading bot, written in python,
+that allows users to place trades with [tradingview's webhook alerts](https://www.tradingview.com/support/solutions/43000529348-about-webhooks/).  TVWB operates on an action/event-based architecture, allowing users to easily extend and incorporate custom features.
 
 ---
 
@@ -17,7 +17,7 @@ them out on the [Video Tutorials Wiki page](https://github.com/robswc/tradingvie
 
 * [Python (3.8+)](https://www.python.org/downloads/)
 * Flask
-* Dash (optional, interface only)
+* Misc support libraries
 
 ### Downloading
 
@@ -28,7 +28,11 @@ as a zip [or cloned via git](https://git-scm.com/book/en/v2/Git-Basics-Getting-a
 
 Once you have downloaded tradingview-webhooks-bot, run the following command 
 
-`pip install -r requirements.txt` within the `tradingview-webhooks-bot` directory.
+```
+pip install -r requirements.txt
+```
+
+within the `tradingview-webhooks-bot` directory.
 
 This will install all the required libraries for
 tradingview-webhooks-bot to run properly.
