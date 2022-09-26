@@ -16,8 +16,6 @@ them out on the [Video Tutorials Wiki page](https://github.com/robswc/tradingvie
 ### Dependencies
 
 * [Python (3.8+)](https://www.python.org/downloads/)
-* Flask
-* Misc support libraries
 
 ### Downloading
 
@@ -25,6 +23,8 @@ tradingview-webhooks-bot can be downloaded
 as a zip [or cloned via git](https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository) (recommended).
 
 ### Installing Required Libraries
+
+*If you're familiar with python and pip, its recommended to use pipenv for this step!*
 
 Once you have downloaded tradingview-webhooks-bot, run the following command 
 
@@ -36,8 +36,6 @@ within the `tradingview-webhooks-bot` directory.
 
 This will install all the required libraries for
 tradingview-webhooks-bot to run properly.
-
-*If you're familiar with python and pip, its recommended to use pipenv for this step!*
 
 ### Getting the bot running
 
