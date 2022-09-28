@@ -10,9 +10,9 @@ You _can_ use your personal PC and it isn't the worst idea in the world for a pr
 
 Below is a general idea of what one would need to do.
 
-* Set up Ngrok
+* Set up Ngrok ([Getting started with Ngrok](https://ngrok.com/docs/getting-started))
 * Use the command `python3 tvwb.py start` to start the TVWB service.
-* Tunnel port 5000
+* Tunnel port 5000 (`ngrok http 5000`)
 * Send your webhooks to the Ngrok URL (keep in mind the /webhook endpoint)
 
 Sorry for the lack of details regarding this part.  The scope of hosting can be dependent on too many things to count.  However, I would gladly accept any recommendations/documentation to expand on this part!
