@@ -1,82 +1,109 @@
+![demopic](https://user-images.githubusercontent.com/38849824/160300853-ef6fe753-36d6-41a9-9bd2-8a06f7add71d.png)
 
-# Tradingview-webhooks-bot
+![](https://img.shields.io/github/license/robswc/tradingview-webhooks-bot?style=for-the-badge)
+![](https://img.shields.io/github/repo-size/robswc/tradingview-webhooks-bot?style=for-the-badge)
+![](https://img.shields.io/github/commit-activity/y/robswc/tradingview-webhooks-bot?style=for-the-badge)
+![](https://img.shields.io/twitter/follow/robswc?style=for-the-badge)
 
-tradingview-webhooks-bot (TVWB) is a trading bot, written in python,
-that allows users to place trades with [tradingview's webhook alerts](https://www.tradingview.com/support/solutions/43000529348-about-webhooks/).  TVWB operates on an action/event-based architecture, allowing users to easily extend and incorporate custom features.
+[tvwb_demo.webm](https://user-images.githubusercontent.com/38849824/192352217-0bd08426-98b7-4188-8e5b-67d7aa93ba09.webm)
 
----
 
-# Getting Started
 
-### Video Tutorials
+# The What
 
-For those that prefer video tutorials, I've uploaded a few (work in progress), you can check
-them out on the [Video Tutorials Wiki page](https://github.com/robswc/tradingview-webhooks-bot/wiki/Video-Tutorials)!
+Tradingview-webhooks-bot (TVWB) is a small, Python-based framework that allows you to extend or implement your own logic
+using data from [Tradingview's webhooks](https://www.tradingview.com/support/solutions/43000529348-about-webhooks/). TVWB is not a trading library, it's a framework for building your own trading logic.
 
-### Dependencies
+# The How
 
-* [Python (3.8+)](https://www.python.org/downloads/)
+TVWB is fundamentally a set of components with a webapp serving as the GUI. TVWB was built with event-driven architecture in mind that provides you with the building blocks to extend or implement your own custom logic.
+TVWB uses [Flask](https://flask.palletsprojects.com/en/2.2.x/) to handle the webhooks and provides you with a simple API to interact with the data.
 
-### Downloading
+# Quickstart
 
-tradingview-webhooks-bot can be downloaded
-as a zip [or cloned via git](https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository) (recommended).
+If you an experienced Python developer, you can skip the Installation and Serving the app Sections.
+They cover installing with pip and serving a flask app.
 
-### Installing Required Libraries
+* [Installation](https://github.com/robswc/tradingview-webhooks-bot/wiki/Installation)
+* [Serving the App](https://github.com/robswc/tradingview-webhooks-bot/wiki/Hosting)
 
-*If you're familiar with python and pip, its recommended to use pipenv for this step!*
+[![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%201.svg)](https://www.digitalocean.com/?refcode=2865cad8f863&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge)
 
-Once you have downloaded tradingview-webhooks-bot, run the following command 
+**Ensure you're in the `src` directory.**
 
+### Creating an action
+
+```bash
+python3 tvwb.py action:create NewAction --register
 ```
-pip install -r requirements.txt
+
+This creates an action and automatically registers it with the app.  [Learn more on registering here](https://github.com/robswc/tradingview-webhooks-bot/wiki/Registering).
+
+_Note, action and event names should **_always_** be in PascalCase._
+
+### Linking an action to an event
+
+```bash
+python3 tvwb.py action:link NewAction WebhookReceived
 ```
 
-within the `tradingview-webhooks-bot` directory.
+This links an action to the `WebhookReceived` event.  The `WebhookReceived` event is fired when a webhook is received by the app and is currently the only default event.
 
-This will install all the required libraries for
-tradingview-webhooks-bot to run properly.
+### Editing an action
 
-### Getting the bot running
+Navigate to `src/components/actions/NewAction.py` and edit the `run` method.  You will see something similar to the following code.
+Feel free to delete the "Custom run method" comment and replace it with your own logic.  Below is an example of how you can access
+the webhook data.
 
-In order for the tradingview-webhooks-bot to work, it will need to be running on a computer with open ports.  
-There are multiple ways to achieve this. The recommended method is to run the bot on a server, i.e. AWS, Google Cloud, VPS, etc. 
-**If you do not have one of these, it is possible to use ngrok.** Below are guides on how to get the bot running using either method.
-Since the bot is built with [Flask](https://flask.palletsprojects.com/), **any method to deploy a flask app will work.**
+```python
+class NewAction(Action):
+    def __init__(self):
+        super().__init__()
 
-* [Hosting with server](https://flask.palletsprojects.com/en/2.0.x/deploying/index.html) (AWS, Digital Ocean, VPS, etc)
-* [Hosting locally](https://github.com/robswc/tradingview-webhooks-bot/wiki/Using-Ngrok) (personal computer)
+    def run(self, *args, **kwargs):
+        super().run(*args, **kwargs)  # this is required
+        """
+        Custom run method. Add your custom logic here.
+        """
+        data = self.validate_data()  # always get data from webhook by calling this method!
+        print('Data from webhook:', data)
+```
 
-### Usage
+### Running the app
 
-I would highly recommend visiting the *Getting Started* wiki page
-and following the *Simple Webhook Event* tutorial.  This will get you
-familiar with tradingview-webhooks-bot, enough to then create your own stuff!
+```bash
+python3 tvwb.py start
+```
 
-* [Getting Started](https://github.com/robswc/tradingview-webhooks-bot/wiki/Getting-Started)
+### Sending a webhook
 
-* [Simple Webhook Event Tutorial](https://github.com/robswc/tradingview-webhooks-bot/wiki/Simple-Webhook-Event-Tutorial)
+Navigate to `http://localhost:5000`.  Ensure you see the `WebhookReceived` Event.  Click "details" to expand the event box.
+Find the "Key" field and note the value.  This is the key you will use to send a webhook to the app.  Copy the JSON data below,
+replacing "YOUR_KEY_HERE" with the key you copied.
 
-* [Simple Interface Tutorial](https://github.com/robswc/tradingview-webhooks-bot/wiki/Simple-Interface-Tutorial)
+```json
+{
+    "key": "YOUR_KEY_HERE",
+    "message": "I'm a webhook!"
+}
+```
 
-*If anyone wants to volunteer to create more tutorials/documentation, please let me know - Thanks!*
+The `key` field is required, as it both authenticates the webhook and tells the app which event to fire.  Besides that, you can
+send any data you want.  The data will be available to your action via the `validate_data()` method. (see above, editing action)
 
-### Interface
+On tradingview, create a new webhook with the above JSON data and send it to `http://ipaddr:5000/webhook`.  You should see the data from the webhook printed to the console.
 
-The interface is a new way to use the tradingview-webhooks-bot to its full potential.
-The interface is an optional GUI that allows for an easier management of webhook alerts.
-Interface usage is explained in more detail on the [wiki page](https://github.com/robswc/tradingview-webhooks-bot/wiki/Interface-GUI).
+### FAQs
 
-* [Simple Interface Tutorial](https://github.com/robswc/tradingview-webhooks-bot/wiki/Simple-Interface-Tutorial)
+#### So how do I actually trade?
 
----
+To actually submit trades, you will have to use a library like [ccxt](https://github.com/ccxt/ccxt) for crypto currency.  For other brokers, usually there are 
+SDKs or APIs available.  The general workflow would look something like: webhook signal -> tvwb (use ccxt here) -> broker.  Your trade submission would take place within the `run` method of a custom action.
 
-# Contributing
+#### The tvwb.py shell
 
-For fans of TVWB, please consider contributing to the project!  At the moment, we need more documentation.
-Please let me know in a discussion or DM if you want to add some documentation or learning materials.
+You can use the `tvwb.py shell` command to open a python shell with the app context.  This allows you to interact with the app without having to enter `python3 tvwb.py` every time.
 
-Thanks!
+#### How do I get more help?
 
-
-
+At the moment, the wiki is under construction.  However, you may still find some good info on there.  For additional assistance you can DM me on [Twitter](https://twitter.com/robswc) or join the [Discord](https://discord.gg/wrjuSaZCFh).  I will try my best to get back to you!
