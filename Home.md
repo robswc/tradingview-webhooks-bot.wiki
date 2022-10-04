@@ -81,6 +81,8 @@ Navigate to `http://localhost:5000`.  Ensure you see the `WebhookReceived` Event
 Find the "Key" field and note the value.  This is the key you will use to send a webhook to the app.  Copy the JSON data below,
 replacing "YOUR_KEY_HERE" with the key you copied.
 
+**Note: The key is the entire text, including the name of the event. i.e. `Event:abc123`**
+
 ```json
 {
     "key": "YOUR_KEY_HERE",
