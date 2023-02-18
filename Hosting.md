@@ -1,4 +1,6 @@
-Hosting/serving the app is where things can become a bit tricky for users new to python.  It is hard to provide a detailed tutorial, as hosting is out of the scope of this project.  However, here are a few resources that can help get you started!
+Hosting/serving the app is where things can become a bit tricky for users new to python.  It is hard to provide a detailed tutorial, as hosting is out of the scope of this project.  However, here are a few resources that can help get you started!  If you still need help, feel free to visit our discord!  As long as you're willing to put in the work, there are those willing to help!
+
+https://discord.gg/wrjuSaZCFh
 
 ### Cloud Hosting
 
