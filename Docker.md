@@ -39,3 +39,5 @@ This command puts you into the `tvwb.py` shell.  This allows you to [create acti
 #### Keep in mind
 
 Please keep in mind that the `docker-compose.yml` specifies a docker volume that more or less "links" whatever you do in the container to the `./src/components` directory and the `./src/settings.py` file.  This ensures that your settings are saved.
+
+This also means you can edit files and the changes will be reflected within the app.
